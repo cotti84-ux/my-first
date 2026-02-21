@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ストレスチェック - 管理画面</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>ストレスチェック管理サービス</h1>
+      <nav>
+        <a href="index.html">ホーム</a>
+        <a href="survey.html">回答する</a>
+        <a href="admin.html">管理画面</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 style="margin-bottom: 20px;">管理者ダッシュボード</h2>
+
+    <!-- 集計カード -->
+    <div class="admin-stats" id="statsContainer"></div>
+
+    <!-- ツールバー -->
+    <div class="card">
+      <div class="admin-toolbar">
+        <input type="text" id="searchInput" placeholder="氏名で検索...">
+        <select id="deptFilter">
+          <option value="">全部署</option>
+        </select>
+        <select id="stressFilter">
+          <option value="">全員</option>
+          <option value="high">高ストレス者のみ</option>
+          <option value="low">非該当者のみ</option>
+        </select>
+        <button class="btn btn-secondary btn-sm" id="exportBtn">CSV エクスポート</button>
+        <button class="btn btn-danger btn-sm" id="clearAllBtn">全データ削除</button>
+      </div>
+
+      <!-- 結果テーブル -->
+      <div id="tableContainer"></div>
+    </div>
+
+    <!-- 詳細モーダル -->
+    <div class="modal-overlay" id="detailModal">
+      <div class="modal">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/questions.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

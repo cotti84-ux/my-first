@@ -1,0 +1,701 @@
+/* === リセット・基本 === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* === レイアウト === */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* === ヘッダー === */
+.header {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: #fff;
+  padding: 20px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.header nav a {
+  color: rgba(255, 255, 255, 0.9);
+  margin-left: 20px;
+  font-size: 0.9rem;
+}
+.header nav a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* === カード === */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+/* === ホーム画面 === */
+.home-hero {
+  text-align: center;
+  padding: 40px 20px;
+}
+.home-hero h2 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+  color: #1e40af;
+}
+.home-hero p {
+  color: #666;
+  margin-bottom: 30px;
+}
+.home-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.home-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  padding: 32px 28px;
+  text-align: center;
+  width: 260px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+.home-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+}
+.home-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+.home-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #1e40af;
+}
+.home-card p {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* === ボタン === */
+.btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #b91c1c;
+}
+.btn-secondary {
+  background: #e5e7eb;
+  color: #374151;
+}
+.btn-secondary:hover {
+  background: #d1d5db;
+}
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+}
+
+/* === フォーム === */
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+.form-row .form-group {
+  flex: 1;
+}
+
+/* === アンケートセクション === */
+.survey-section {
+  margin-bottom: 32px;
+}
+.survey-section h3 {
+  font-size: 1.1rem;
+  color: #1e40af;
+  border-left: 4px solid #2563eb;
+  padding-left: 12px;
+  margin-bottom: 8px;
+}
+.survey-section .section-desc {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.question-group-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 16px 0 8px;
+  padding: 8px 12px;
+  background: #f0f4ff;
+  border-radius: 6px;
+}
+
+.question {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.question:last-child {
+  border-bottom: none;
+}
+.question-num {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  min-width: 28px;
+}
+.question-text {
+  flex: 1;
+  min-width: 200px;
+  font-size: 0.95rem;
+}
+.question-options {
+  display: flex;
+  gap: 4px;
+}
+.question-options label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.question-options label:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+.question-options input[type="radio"] {
+  display: none;
+}
+.question-options input[type="radio"]:checked + span {
+  color: #fff;
+}
+.question-options label:has(input:checked) {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.question.unanswered {
+  background: #fef2f2;
+  border-left: 3px solid #dc2626;
+}
+
+/* === ステップインジケーター === */
+.step-indicator-wrapper {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 0;
+}
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+.step-indicator .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 60px;
+}
+.step-indicator .step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.step-indicator .step-label {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  text-align: center;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+.step-indicator .step.active .step-circle {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}
+.step-indicator .step.active .step-label {
+  color: #2563eb;
+  font-weight: 600;
+}
+.step-indicator .step.completed .step-circle {
+  background: #16a34a;
+  color: #fff;
+}
+.step-indicator .step.completed .step-label {
+  color: #16a34a;
+}
+.step-indicator .step-line {
+  flex: 0 0 40px;
+  height: 2px;
+  background: #e5e7eb;
+  margin: 0 4px;
+  margin-bottom: 18px;
+  transition: background 0.3s;
+}
+
+/* === ステップナビゲーション === */
+.step-nav {
+  display: flex;
+  align-items: center;
+  padding: 20px 0 40px;
+  gap: 12px;
+}
+
+/* === プログレスバー === */
+.progress-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  padding: 10px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+.progress-track {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+.progress-text {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* === 結果画面 === */
+.result-header {
+  text-align: center;
+  padding: 20px;
+}
+.result-header h2 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+.stress-badge {
+  display: inline-block;
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.stress-badge.high {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 2px solid #dc2626;
+}
+.stress-badge.low {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 2px solid #16a34a;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.score-card {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.score-card .label {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+.score-card .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.score-card .max {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.subscale-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.subscale-table th,
+.subscale-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+.subscale-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #374151;
+}
+.subscale-bar {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 5px;
+  overflow: hidden;
+  min-width: 100px;
+}
+.subscale-bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.5s;
+}
+
+/* ストレスレベル色 */
+.level-high .subscale-bar-fill,
+.level-high { --bar-color: #dc2626; }
+.level-mid-high .subscale-bar-fill,
+.level-mid-high { --bar-color: #f59e0b; }
+.level-mid-low .subscale-bar-fill,
+.level-mid-low { --bar-color: #3b82f6; }
+.level-low .subscale-bar-fill,
+.level-low { --bar-color: #16a34a; }
+.subscale-bar-fill {
+  background: var(--bar-color, #3b82f6);
+}
+
+.level-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.level-label.level-high {
+  background: #fef2f2;
+  color: #dc2626;
+}
+.level-label.level-mid-high {
+  background: #fffbeb;
+  color: #d97706;
+}
+.level-label.level-mid-low {
+  background: #eff6ff;
+  color: #2563eb;
+}
+.level-label.level-low {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+/* レーダーチャート */
+.chart-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+/* === 管理者画面 === */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e40af;
+}
+.stat-card .stat-label {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 4px;
+}
+.stat-card.alert .stat-value {
+  color: #dc2626;
+}
+
+.admin-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.admin-toolbar input,
+.admin-toolbar select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.admin-toolbar input:focus,
+.admin-toolbar select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.results-table th,
+.results-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+.results-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #374151;
+  position: sticky;
+  top: 0;
+}
+.results-table tr:hover {
+  background: #f8fafc;
+}
+.results-table .high-stress-row {
+  background: #fef2f2;
+}
+.results-table .high-stress-row:hover {
+  background: #fee2e2;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+.badge-success {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+/* === モーダル === */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+.modal-overlay.active {
+  display: flex;
+}
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.modal h3 {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+.modal-close {
+  float: right;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+}
+
+/* === 空状態 === */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #94a3b8;
+}
+.empty-state .icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+/* === エラーメッセージ === */
+.error-message {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+/* === レスポンシブ === */
+@media (max-width: 768px) {
+  .container {
+    padding: 12px;
+  }
+  .header .container {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .header nav a {
+    margin-left: 12px;
+  }
+  .home-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .question {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .question-options {
+    flex-wrap: wrap;
+  }
+  .admin-toolbar {
+    flex-direction: column;
+  }
+  .admin-toolbar input,
+  .admin-toolbar select {
+    width: 100%;
+  }
+  .step-indicator .step-line {
+    flex: 0 0 16px;
+  }
+  .step-indicator .step {
+    min-width: 48px;
+  }
+  .step-indicator .step-circle {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+  .step-indicator .step-label {
+    font-size: 0.6rem;
+  }
+}

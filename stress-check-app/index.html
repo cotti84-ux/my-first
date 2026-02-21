@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ストレスチェック管理サービス</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>ストレスチェック管理サービス</h1>
+      <nav>
+        <a href="index.html">ホーム</a>
+        <a href="survey.html">回答する</a>
+        <a href="admin.html">管理画面</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="home-hero">
+      <h2>職業性ストレス簡易調査票</h2>
+      <p>厚生労働省推奨の57問によるストレスチェックを実施・管理できます。</p>
+
+      <div class="home-actions">
+        <a href="survey.html" class="home-card">
+          <div class="icon">&#128221;</div>
+          <h3>ストレスチェックに回答する</h3>
+          <p>57問の質問に回答して、ストレス状態を確認します。所要時間は約10分です。</p>
+        </a>
+
+        <a href="admin.html" class="home-card">
+          <div class="icon">&#128202;</div>
+          <h3>管理者画面</h3>
+          <p>回答結果の一覧表示、集計、高ストレス者の確認、CSVエクスポートができます。</p>
+        </a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h3 style="margin-bottom: 12px;">このサービスについて</h3>
+      <ul style="padding-left: 20px; color: #666; font-size: 0.9rem; line-height: 2;">
+        <li>厚生労働省の「職業性ストレス簡易調査票」（57項目）に基づいています</li>
+        <li>A：仕事について（17問）、B：心身の状態（29問）、C：周囲のサポート（9問）、D：満足度（2問）</li>
+        <li>標準的な合計点数法による高ストレス者判定を行います</li>
+        <li>回答データはブラウザのローカルストレージに保存されます（サーバーには送信されません）</li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

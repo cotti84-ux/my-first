@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ストレスチェック - 回答</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>ストレスチェック管理サービス</h1>
+      <nav>
+        <a href="index.html">ホーム</a>
+        <a href="survey.html">回答する</a>
+        <a href="admin.html">管理画面</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ステップインジケーター -->
+  <div class="step-indicator-wrapper">
+    <div class="container">
+      <div class="step-indicator" id="stepIndicator">
+        <div class="step active" data-step="0">
+          <div class="step-circle">1</div>
+          <div class="step-label">基本情報</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="1">
+          <div class="step-circle">2</div>
+          <div class="step-label">A. 仕事</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2">
+          <div class="step-circle">3</div>
+          <div class="step-label">B. 状態</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3">
+          <div class="step-circle">4</div>
+          <div class="step-label">C. 周囲</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="4">
+          <div class="step-circle">5</div>
+          <div class="step-label">D. 満足度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- プログレスバー -->
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+    <div class="progress-text" id="progressText">0 / 57 問回答済み</div>
+  </div>
+
+  <main class="container">
+    <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+    <form id="surveyForm">
+      <!-- Step 0: 基本情報 -->
+      <div class="survey-step" id="step-0">
+        <div class="card">
+          <h2 style="margin-bottom: 8px;">ストレスチェック質問票</h2>
+          <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">
+            全57問すべてにお答えください。セクションごとにページが分かれています。
+          </p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="respondentName">氏名 <span style="color: #dc2626;">*</span></label>
+              <input type="text" id="respondentName" placeholder="例：山田太郎">
+            </div>
+            <div class="form-group">
+              <label for="respondentDept">部署 <span style="color: #dc2626;">*</span></label>
+              <input type="text" id="respondentDept" placeholder="例：営業部">
+            </div>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px;">
+            入力後「次へ」を押すと質問が始まります（全5ステップ）。
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 1: Section A -->
+      <div class="survey-step" id="step-1" style="display: none;"></div>
+
+      <!-- Step 2: Section B -->
+      <div class="survey-step" id="step-2" style="display: none;"></div>
+
+      <!-- Step 3: Section C -->
+      <div class="survey-step" id="step-3" style="display: none;"></div>
+
+      <!-- Step 4: Section D -->
+      <div class="survey-step" id="step-4" style="display: none;"></div>
+
+      <!-- ナビゲーションボタン -->
+      <div class="step-nav" id="stepNav">
+        <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">
+          &#9664; 戻る
+        </button>
+        <div style="flex: 1;"></div>
+        <button type="button" class="btn btn-primary" id="nextBtn">
+          次へ &#9654;
+        </button>
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none; padding: 14px 48px; font-size: 1.1rem;">
+          回答を送信する
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/questions.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/survey.js"></script>
+</body>
+</html>
